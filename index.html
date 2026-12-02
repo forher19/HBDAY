@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Happy Birthday Nikku ❤️ — From Rahul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="stage">
+    <canvas id="scene-canvas" aria-label="3D particle birthday gift for Nikku"></canvas>
+
+    <!-- Ultra-subtle corner aurora ambiance framing the black night sky -->
+    <div class="aurora-frame" aria-hidden="true"></div>
+
+    <!-- Delicate top birthday dedication revealed after the portrait forms -->
+    <header id="birthday-header" class="birthday-header hidden" aria-hidden="true">
+      <div class="birthday-badge">
+        <span class="badge-sparkle" aria-hidden="true">✦</span>
+        <span>For Nikku, With All My Love</span>
+        <span class="badge-sparkle" aria-hidden="true">✦</span>
+      </div>
+      <p id="birthday-subtitle" class="birthday-subtitle">
+        Every light in this sky came together just for you
+      </p>
+    </header>
+
+    <!-- Subtle starry toast after making a wish -->
+    <div id="wish-toast" class="wish-toast hidden" role="status" aria-live="polite">
+      ✨ Your birthday wish is written in the stars, Nikku ❤️
+    </div>
+
+    <!-- Subtle loading veil while assets/nikku.jpg is decoded & sampled -->
+    <div id="loading-overlay" class="overlay overlay--loading" aria-live="polite">
+      <div class="loader-orbit" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <span class="loader-heart">♥</span>
+      </div>
+      <p class="loader-text">Gathering stardust for Nikku…</p>
+    </div>
+
+    <!-- Error notice shown only if assets/nikku.jpg cannot be read (e.g. opened via file://) -->
+    <div id="error-overlay" class="overlay overlay--modal hidden" role="alert">
+      <div class="modal-card">
+        <div class="modal-glow" aria-hidden="true"></div>
+        <h1 class="modal-title">Happy Birthday, Nikku ❤️</h1>
+        <p id="error-message" class="modal-desc">
+          Could not read <code>assets/nikku.jpg</code>. Please open this page through a local web server (e.g. <code>npx serve</code> or VS Code Live Server).
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Make-a-Wish Birthday Candle Modal -->
+    <div id="wish-modal" class="overlay overlay--note hidden" role="dialog" aria-modal="true" aria-labelledby="wish-title">
+      <article class="note-card wish-card">
+        <div class="modal-glow" aria-hidden="true"></div>
+        <p class="note-kicker">Birthday Magic</p>
+        <h2 id="wish-title" class="note-title">Make a Wish, Nikku</h2>
+
+        <div class="candle-stage" aria-hidden="true">
+          <div id="candle-flame" class="candle-flame">
+            <div class="flame-outer"></div>
+            <div class="flame-inner"></div>
+          </div>
+          <div class="candle-wick"></div>
+          <div class="candle-body">
+            <div class="candle-stripe"></div>
+          </div>
+        </div>
+
+        <p class="wish-copy">
+          Close your eyes for a second, make your sweetest birthday wish, and tap below to send it into the night sky.
+        </p>
+
+        <div class="wish-actions">
+          <button id="btn-blow-candle" class="btn btn--primary" type="button">
+            Blow Out Candle &amp; Celebrate ✨
+          </button>
+          <button id="btn-close-wish" class="btn btn--ghost" type="button">
+            Close
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Romantic Birthday Keepsake Modal: Love Letter, Reasons & Open-When Envelopes -->
+    <div id="note-modal" class="overlay overlay--note hidden" role="dialog" aria-modal="true" aria-labelledby="note-title">
+      <article class="note-card">
+        <div class="modal-glow" aria-hidden="true"></div>
+        <div class="note-crest" aria-hidden="true">♥</div>
+
+        <div class="note-tabs" role="tablist" aria-label="Birthday keepsake sections">
+          <button id="tab-letter" class="note-tab note-tab--active" type="button" role="tab" aria-selected="true">
+            Love Letter
+          </button>
+          <button id="tab-reasons" class="note-tab" type="button" role="tab" aria-selected="false">
+            Why You
+          </button>
+          <button id="tab-openwhen" class="note-tab" type="button" role="tab" aria-selected="false">
+            Open When…
+          </button>
+        </div>
+
+        <div id="panel-letter" class="note-panel">
+          <p class="note-kicker">A Birthday Wish</p>
+          <h2 id="note-title" class="note-title">Dearest Nikku,</h2>
+          <p class="note-body">
+            Happy Birthday to the brightest light in my universe. Just like these thousands of tiny lights coming together to form your smile, every moment with you makes my whole world shine. May your year ahead be filled with endless laughter, warmth, and magic.
+          </p>
+          <p class="note-signoff">Forever yours, <span>Rahul ❤️</span></p>
+        </div>
+
+        <div id="panel-reasons" class="note-panel hidden">
+          <p id="reason-counter" class="note-kicker">Reason 1 of 8</p>
+          <h2 class="note-title">Why I Adore You</h2>
+          <p id="reason-text" class="reason-quote"></p>
+          <div class="reason-nav">
+            <button id="btn-prev-reason" class="btn btn--ghost btn--sm" type="button">← Previous</button>
+            <button id="btn-next-reason" class="btn btn--ghost btn--sm" type="button">Next →</button>
+          </div>
+        </div>
+
+        <div id="panel-openwhen" class="note-panel hidden">
+          <p class="note-kicker">Secret Envelopes</p>
+          <h2 class="note-title">Open Whenever…</h2>
+          <div class="envelope-grid">
+            <button class="envelope-btn envelope-btn--active" type="button" data-env="0">💌 You miss me</button>
+            <button class="envelope-btn" type="button" data-env="1">🌙 You can't sleep</button>
+            <button class="envelope-btn" type="button" data-env="2">😊 You need a smile</button>
+            <button class="envelope-btn" type="button" data-env="3">✨ You need strength</button>
+          </div>
+          <p id="envelope-message" class="reason-quote reason-quote--compact"></p>
+        </div>
+
+        <button id="btn-close-note" class="btn btn--primary" type="button">
+          Back to the Lights
+        </button>
+      </article>
+    </div>
+
+    <!-- Subtle prompt shown only if browser blocks autoplay until first tap -->
+    <button id="music-prompt" class="music-prompt hidden" type="button" aria-label="Tap to play music">
+      <span class="music-dot" aria-hidden="true">♪</span>
+      <span>Tap anywhere for music</span>
+    </button>
+
+    <!-- Minimal floating birthday controls revealed once the portrait forms -->
+    <nav id="controls-bar" class="controls-bar hidden" aria-label="Experience controls">
+      <button id="btn-replay" class="control-pill" type="button" title="Replay Sphere to Portrait Transformation">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Replay</span>
+      </button>
+
+      <button id="btn-scatter" class="control-pill" type="button" title="Scatter and Reform Portrait">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+        </svg>
+        <span id="btn-scatter-label">Scatter</span>
+      </button>
+
+      <button id="btn-heart" class="control-pill" type="button" title="Morph into a 3D Beating Heart">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+        <span id="btn-heart-label">3D Heart</span>
+      </button>
+
+      <button id="btn-infinity" class="control-pill" type="button" title="Morph into Forever Infinity">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+        </svg>
+        <span id="btn-infinity-label">Forever ∞</span>
+      </button>
+
+      <button id="btn-celebrate" class="control-pill" type="button" title="Launch Birthday Fireworks">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+        </svg>
+        <span>Fireworks</span>
+      </button>
+
+      <button id="btn-wish" class="control-pill" type="button" title="Make a Birthday Wish">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 4.3L18.5 8l-3.4 3.2.9 4.6L12 13.5l-4 2.3.9-4.6L5.5 8l4.6-.7L12 3z" />
+        </svg>
+        <span>Make a Wish</span>
+      </button>
+
+      <button id="btn-note" class="control-pill control-pill--love" type="button" title="Read Rahul's Birthday Keepsake">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16v12H4z" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+        <span>Love Note</span>
+      </button>
+    </nav>
+
+    <div id="interaction-hint" class="interaction-hint hidden" aria-hidden="true">
+      Touch to move lights · Double-tap sky for fireworks
+    </div>
+
+    <audio id="bg-music" preload="auto" autoplay src="Ed%20Sheeran%20-%20Perfect.mp3"></audio>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="js/portrait.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/celebration.js"></script>
+  <script defer src="js/interaction.js"></script>
+  <script defer src="js/animation.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
